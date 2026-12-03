@@ -1,0 +1,38 @@
+# ShipCheck manifest — DRAFT (2026-11-29)
+# App id is a placeholder: `forge register` supplies the real
+# ari:cloud:ecosystem::app/... id. Do not deploy with the placeholder.
+# Scopes were hand-picked from API.md; run `forge lint --fix` after the
+# resolver exists so the linter can confirm/complete them.
+modules:
+  jira:projectPage:
+    - key: shipcheck-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ShipCheck
+      layout: native
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/shipcheck-ui/build
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - read:confluence-content.summary
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: '<your app id>'
+  name: ShipCheck
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
