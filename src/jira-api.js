@@ -22,7 +22,8 @@ const ISSUE_FIELDS = [
 export async function fetchVersions(userApi, projectKey) {
   const res = await userApi.requestJira(route`/rest/api/3/project/${projectKey}/version`);
   if (!res.ok) throw new Error(`versions fetch failed: ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  return Array.isArray(data) ? data : data.values || [];
 }
 
 /** GET /rest/api/3/project/{projectKey}/statuses */
